@@ -108,8 +108,11 @@ dialog p{margin:8px 0}
 @media(max-width:760px){
   #leiste{flex-wrap:wrap;gap:8px}.rund{width:50px;height:50px}#hoeren{margin-left:auto}
   #ansage{order:9;flex-basis:100%;margin:0}
-  #wahl{grid-template:auto 26vh auto auto/minmax(0,1fr);align-content:center;background:linear-gradient(#8fdcf5 0 30%,#38bfd2 30%,#1597b6)}
-  #spiegelbild{height:26vh}
+  #heim[hidden]~#vollbild{margin-left:auto}
+  #wahl{grid-template:auto auto auto auto/minmax(0,1fr);align-content:safe center;gap:12px;background:linear-gradient(#8fdcf5 0 30%,#38bfd2 30%,#1597b6)}
+  #spiegelbild{height:22vh}#spiegelbild svg{height:22vh}
+  #arten button{height:clamp(70px,13vh,130px)}#arten svg{height:clamp(58px,11vh,112px)}
+  #farben button,#dekos button{height:clamp(44px,8vh,76px)}#dekos svg{height:clamp(34px,6vh,58px)}
 }
 @media(prefers-reduced-motion:reduce){
   .lid,.atmet,.schaukelt,.zieht,.dreh,.flatter,.huepft,.laeuft{animation:none}
