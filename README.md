@@ -13,6 +13,9 @@ Der Knopf mit den vier Ecken schaltet auf Vollbild.
 
 Ansagen werden vorgelesen, wenn der Browser eine deutsche Stimme hat. Sonst stehen sie oben im Bild.
 
+Auf der Insel läuft die Figur mit den Pfeiltasten umher. Leuchtet über ihr die Leertaste auf, geht es damit hinein.
+Anklicken geht auch.
+
 ## Die Spiele
 
 | Spiel | Geübt wird | ● | ●● | ●●● |

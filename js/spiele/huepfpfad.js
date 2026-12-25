@@ -103,7 +103,7 @@
       const kuekenEbene = neu(welt, '');
       const held = Insel.figurAuf(welt, Insel.figur(), mitteX(0), oben(0), .74);
       const schatten = held.g.firstElementChild;
-      const koerper = held.innen.querySelector('.tier');
+      held.schau(1);
       let i = 0, blick = 1, beschaeftigt = false, danach = null, amZiel = false, noten = 0;
       const wo = { x: mitteX(0), y: oben(0) }, spur = [0], kueken = [];
       const fluege = new Set();
@@ -177,7 +177,7 @@
         stille(); leuchte(taste);
         if (taste !== ' ') {
           blick = taste === 'ArrowRight' ? 1 : -1;
-          koerper.style.transform = blick < 0 ? 'scaleX(-1)' : '';
+          held.schau(blick);
           const ziel = i + blick;
           if (!felder[ziel] || springenNoetig(blick)) { stupse(ziel); return; }
           held.tut('laeuft'); ton.schritt();
