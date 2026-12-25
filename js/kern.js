@@ -155,7 +155,7 @@ const Insel = { spiele: [] };
   };
 
   // ---------- Feiern ----------
-  const LOB = ['Geschafft!', 'Super gemacht!', 'Juhu!', 'Toll!', 'Prima!'];
+  const LOB = ['Geschafft!', 'Super gemacht!', 'Das hast du toll gemacht!', 'Toll!', 'Prima!'];
   function feiern() {
     runden++;
     const i = stand.schaetze++;
@@ -163,7 +163,7 @@ const Insel = { spiele: [] };
     Insel.ton.fanfare();
     const lob = LOB[Insel.zufall(LOB.length)], fund = Figuren.schatzname(i);
     $('festbild').innerHTML = Figuren.svg(`<ellipse cx="300" cy="340" rx="280" ry="26" fill="#0d2c40" opacity=".5"/><g transform="translate(215 335) scale(1.150)"><g class="huepft">${Figuren.tier(Insel.figur())}</g></g><g transform="translate(440 205)"><circle r="92" fill="#fff"/><g class="plopp"><g transform="scale(1.500)">${Figuren.schatz(i)}</g></g></g>`, '0 0 600 370');
-    $('festtext').textContent = `${lob} Für deine Insel: ${fund}`;
+    $('festtext').textContent = `${lob} Für deine Insel gibt es ${fund}.`;
     $('konfetti').innerHTML = Array.from({ length: 36 }, () => `<i style="left:${Insel.zufall(100)}%;background:${['#ff5a4d', '#ffc933', '#4cc3e8', '#8ed160', '#ff9cc2'][Insel.zufall(5)]};animation-delay:-${(Math.random() * 3.2).toFixed(2)}s"></i>`).join('');
     $('fest').hidden = false;
     Insel.sag(lob, `Für deine Insel gibt es ${fund}.`);
