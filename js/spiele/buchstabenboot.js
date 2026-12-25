@@ -106,7 +106,8 @@
         // Wort fertig: vorlesen, dann weitersegeln
         bereit = false;
         felder.forEach(f => f.firstElementChild.setAttribute('class', 'huepft'));
-        const ganz = nr === 0 && name && k.stufe < 3 ? stand.name : wort.toLowerCase();
+        // Den eigenen Namen kann keine Aufnahme kennen, dafür gibt es ein Lob
+        const ganz = nr === 0 && name && k.stufe < 3 ? 'Super gemacht!' : wort[0] + wort.slice(1).toLowerCase();
         k.nach(700, () => { ton.pling(); Insel.sag(ganz); });
         k.nach(2100, () => { boot.style.transition = 'transform 1.4s ease-in'; setze(boot, 2300, 560); });
         k.nach(3500, () => nr + 1 < woerter.length ? naechstesWort() : k.fertig());

@@ -29,8 +29,10 @@ const Insel = { spiele: [] };
   Insel.figurAuf = (eltern, aussehen, x, y, s = 1) => {
     const g = Insel.neu(eltern, `<ellipse cy="-1" rx="62" ry="13" fill="#17405a" opacity=".2"/><g class="atmet">${Figuren.tier(aussehen)}</g>`);
     Insel.setze(g, x, y, s);
-    const innen = g.lastElementChild;
-    return { g, innen, tut: k => innen.setAttribute('class', k), setze: (x, y, s2 = s) => Insel.setze(g, x, y, s2) };
+    const innen = g.lastElementChild, tier = innen.querySelector('.tier');
+    // Gezeichnet zeigt der Schwanz nach rechts. Wer nach rechts läuft, wird gespiegelt: Schwanz hinten.
+    const schau = dx => { if (dx) tier.style.transform = dx > 0 ? 'scaleX(-1)' : ''; };
+    return { g, innen, schau, tut: k => innen.setAttribute('class', k), setze: (x, y, s2 = s) => Insel.setze(g, x, y, s2) };
   };
   Insel.punkt = e => new DOMPoint(e.clientX, e.clientY).matrixTransform(buehne.getScreenCTM().inverse());
   Insel.zufall = n => Math.floor(Math.random() * n);
@@ -66,19 +68,37 @@ const Insel = { spiele: [] };
     fanfare: () => [523, 659, 784, 1047, 784, 1047].forEach((h, i) => klang(h, i * .13, i > 4 ? .6 : .2, 'triangle', .16)),
   };
 
-  // ---------- Stimme (nur, wenn es eine deutsche gibt) ----------
+  // ---------- Stimme ----------
   const sprecher = window.speechSynthesis;
   const deutsche = () => {
     const v = (sprecher?.getVoices() || []).filter(v => /^de/i.test(v.lang));
     return v.find(v => v.localService) || v[0];
   };
   sprecher?.getVoices();
-  Insel.hatStimme = () => !!deutsche();
-  Insel.sag = text => {
-    const v = stand.stimme && deutsche();
+  Insel.hatStimme = () => Object.keys(aufnahmen).length > 0 || !!deutsche();
+  // Aufgenommene Ansagen (js/stimme.js) klingen überall gleich gut.
+  // Nur was dort fehlt, etwa ein neu eingetragenes Wort, spricht der Browser.
+  const aufnahmen = typeof Stimme === 'object' ? Stimme : {};
+  const abspieler = new Audio();
+  Insel.hatAufnahme = text => text in aufnahmen;
+  Insel.sag = (...teile) => {
+    sprecher?.cancel();
+    abspieler.pause();
+    if (!stand.stimme) return;
+    if (teile.every(Insel.hatAufnahme)) {
+      const naechster = () => {
+        const t = teile.shift();
+        if (!t) return;
+        abspieler.src = 'stimme/' + aufnahmen[t];
+        abspieler.play().catch(() => { /* erst nach dem ersten Klick erlaubt */ });
+      };
+      abspieler.onended = naechster;
+      naechster();
+      return;
+    }
+    const v = deutsche();
     if (!v) return;
-    sprecher.cancel();
-    const u = new SpeechSynthesisUtterance(text);
+    const u = new SpeechSynthesisUtterance(teile.join(' '));
     u.voice = v; u.lang = v.lang; u.rate = .92; u.pitch = 1.12;
     sprecher.speak(u);
   };
@@ -135,7 +155,7 @@ const Insel = { spiele: [] };
   };
 
   // ---------- Feiern ----------
-  const LOB = ['Geschafft!', 'Super gemacht!', 'Juhu!', 'Toll!', 'Prima!'];
+  const LOB = ['Geschafft!', 'Super gemacht!', 'Das hast du toll gemacht!', 'Toll!', 'Prima!'];
   function feiern() {
     runden++;
     const i = stand.schaetze++;
@@ -143,10 +163,10 @@ const Insel = { spiele: [] };
     Insel.ton.fanfare();
     const lob = LOB[Insel.zufall(LOB.length)], fund = Figuren.schatzname(i);
     $('festbild').innerHTML = Figuren.svg(`<ellipse cx="300" cy="340" rx="280" ry="26" fill="#0d2c40" opacity=".5"/><g transform="translate(215 335) scale(1.150)"><g class="huepft">${Figuren.tier(Insel.figur())}</g></g><g transform="translate(440 205)"><circle r="92" fill="#fff"/><g class="plopp"><g transform="scale(1.500)">${Figuren.schatz(i)}</g></g></g>`, '0 0 600 370');
-    $('festtext').textContent = `${lob} Für deine Insel: ${fund}`;
+    $('festtext').textContent = `${lob} Für deine Insel gibt es ${fund}.`;
     $('konfetti').innerHTML = Array.from({ length: 36 }, () => `<i style="left:${Insel.zufall(100)}%;background:${['#ff5a4d', '#ffc933', '#4cc3e8', '#8ed160', '#ff9cc2'][Insel.zufall(5)]};animation-delay:-${(Math.random() * 3.2).toFixed(2)}s"></i>`).join('');
     $('fest').hidden = false;
-    Insel.sag(`${lob} Für deine Insel gibt es ${fund}.`);
+    Insel.sag(lob, `Für deine Insel gibt es ${fund}.`);
     // Kurz warten, damit eine noch gedrückte Taste nichts auslöst.
     setTimeout(() => { if (!$('fest').hidden) $('nochmal').focus(); }, 900);
   }

@@ -78,7 +78,6 @@ dialog p{margin:8px 0}
 .reihe .haupt{background:var(--tinte);color:#fff}
 
 /* Bewegung: der Nullpunkt der Figuren sind ihre Füße */
-.weg{transition:transform .9s ease-in-out}
 .lid{animation:blinzelt 4.600s infinite}
 @keyframes blinzelt{0%,95%,100%{transform:none}97.500%{transform:scaleY(.1)}}
 .atmet{animation:atmet 2.400s ease-in-out infinite alternate}
@@ -102,7 +101,7 @@ dialog p{margin:8px 0}
 .zeigt{animation:zeigt 3s ease-in-out infinite}
 @keyframes zeigt{0%{transform:translate(var(--ax),var(--ay));opacity:0}15%{transform:translate(var(--ax),var(--ay));opacity:1}70%{transform:translate(var(--bx),var(--by));opacity:1}85%,100%{transform:translate(var(--bx),var(--by));opacity:0}}
 .ort .bild{transition:transform .2s}
-.ort:hover .bild,.ort:focus-visible .bild{transform:scale(1.06)}
+.ort:hover .bild,.ort.nah .bild,.ort:focus-visible .bild{transform:scale(1.06)}
 .ort:focus-visible{outline:none}.ort:focus-visible .schild rect{stroke:var(--koralle);stroke-width:7}
 
 @media(max-width:760px){

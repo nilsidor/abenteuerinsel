@@ -113,6 +113,7 @@
         leuchte(taste); warte();
         const [dx, dy] = TASTEN[taste], von = nr(px, py), nx = px + dx, ny = py + dy;
         laeuft = true;
+        held.schau(dx);
         if (nx < 0 || ny < 0 || nx >= sp || ny >= ze || !offen[von].has(nr(nx, ny))) {
           // Hecke im Weg: kurz anstupsen und zurück
           ton.boing();

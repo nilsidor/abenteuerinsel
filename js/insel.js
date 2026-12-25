@@ -2,14 +2,19 @@
 {
   const { $, stand, neu } = Insel;
 
-  // Wo steht was? steh = dort hält die Figur an, bevor das Spiel beginnt.
+  // Wo steht was? steh = der Eingang. Wer dort ankommt, kann mit der Leertaste hinein.
   const ORTE = {
-    labyrinth:      { x: 335, y: 500, steh: [350, 610] },
-    seifenblasen:   { x: 520, y: 775, steh: [660, 770] },
+    labyrinth:      { x: 335, y: 500, steh: [345, 610] },
+    seifenblasen:   { x: 520, y: 775, steh: [645, 795] },
     picknick:       { x: 1120, y: 520, steh: [1000, 600] },
     buchstabenboot: { x: 1345, y: 765, steh: [1140, 735] },
-    huepfpfad:      { x: 930, y: 772, steh: [775, 745] },
+    huepfpfad:      { x: 930, y: 772, steh: [745, 700] },
   };
+  const HAUSTUER = [800, 485];
+  // Hier kann man nicht durchlaufen: [links, oben, rechts, unten], gemessen an den Füßen
+  const HINDERNISSE = [
+    [160, 390, 510, 535], [705, 350, 895, 455], [960, 330, 1330, 530], [455, 735, 590, 815], [795, 690, 1070, 805],
+  ];
   const BILDER = {
     labyrinth: `<ellipse cy="26" rx="185" ry="48" fill="#5aa644"/><path d="M-160 20V-78Q-160-96-140-96H140Q160-96 160-78V20Z" fill="#2f8a4a"/><path d="M-160-30V-78Q-160-96-140-96H140Q160-96 160-78V-30Q130-14 106-32 80-12 54-32 26-12 0-32-26-12-54-32-80-12-106-32-130-14-160-30Z" fill="#48ab5b"/><path d="M-52 24V-54Q-52-108 0-108T52-54V24Z" fill="#2f8a4a"/><path d="M-36 26V-50Q-36-88 0-88T36-50V26Z" fill="#1d5f3a"/><path d="M-36 26 -14-26H14L36 26Z" fill="#f6d68f"/><g fill="#ff9cc2"><circle cx="-120" cy="-62" r="9"/><circle cx="-84" cy="-78" r="7"/><circle cx="96" cy="-66" r="9"/><circle cx="134" cy="-48" r="7"/><circle cx="-134" cy="-14" r="7"/><circle cx="78" cy="-6" r="8"/></g>`,
     seifenblasen: `<ellipse cy="30" rx="80" ry="18" fill="#d9a95a" opacity=".6"/><path d="M-46-24H46L36 32Q0 42-36 32Z" fill="#ff6b57"/><path d="M46-24 36 32Q18 38 8 37L20-24Z" fill="#d9463f"/><ellipse cy="-24" rx="46" ry="13" fill="#d8f6ff"/><path d="M10-28 42-88" stroke="#ffc933" stroke-width="9" stroke-linecap="round"/><circle cx="52" cy="-108" r="23" fill="#d8f6ff80" stroke="#ffc933" stroke-width="9"/><g fill="#ffffff55" stroke="#fff" stroke-width="4"><circle cx="-34" cy="-78" r="30"/><circle cx="6" cy="-134" r="20"/><circle cx="-76" cy="-128" r="15"/><circle cx="104" cy="-60" r="17"/></g><g fill="#fff"><circle cx="-44" cy="-89" r="7"/><circle cx="0" cy="-141" r="5"/><circle cx="-81" cy="-133" r="4"/></g>`,
@@ -38,12 +43,31 @@
     <g stroke="#d5f7f7" stroke-width="7" stroke-linecap="round" fill="none" opacity=".75"><path d="M30 400q18-14 36 0t36 0M1450 420q18-14 36 0t36 0M-240 560q18-14 36 0t36 0M1700 600q18-14 36 0t36 0M20 800q18-14 36 0t36 0M1500 560q18-14 36 0t36 0"/></g>
     <path d="M90 640Q50 470 260 410 420 330 690 340 900 270 1160 340 1420 370 1420 540 1440 680 1180 740 1060 890 760 912 520 950 340 850 130 800 90 640Z" fill="#c4f3ee"/>
     <path d="M112 632Q80 480 280 424 430 348 690 356 900 290 1150 356 1396 384 1396 536 1410 664 1160 722 1040 870 755 890 520 926 352 830 150 780 112 632Z" fill="#e9b764"/>
-    <path d="M112 618Q80 470 280 414 430 338 690 346 900 280 1150 346 1396 374 1396 520 1410 646 1160 702 1040 850 755 870 520 906 352 810 150 760 112 618Z" fill="#ffe2a6"/>
+    <path id="sand" d="M112 618Q80 470 280 414 430 338 690 346 900 280 1150 346 1396 374 1396 520 1410 646 1160 702 1040 850 755 870 520 906 352 810 150 760 112 618Z" fill="#ffe2a6"/>
     <path d="M170 590Q140 470 310 420 450 352 690 362 900 298 1140 362 1340 390 1336 510 1330 610 1130 640 900 660 760 700 560 690 420 680 210 690 170 590Z" fill="url(#wie)"/>
     <path d="M560 440Q640 268 790 268T1010 440Q900 480 780 470T560 440Z" fill="#86cb5a"/><path d="M560 440Q640 268 790 268 700 330 690 462 620 456 560 440Z" fill="#a9df72"/>
     <g fill="none" stroke="#ffe2a6" stroke-width="42" stroke-linecap="round"><path d="M800 560Q600 660 370 590M800 560Q780 720 660 770M800 560Q900 640 1010 590M800 560Q960 720 1150 725M800 560V470"/></g>
-    <path d="M1150 710 1262 760 1240 792 1126 738Z" fill="#b97b4c"/><path d="M1126 738 1240 792V812L1126 758Z" fill="#8a5230"/><path d="M1180 723 1156 752M1210 737 1186 767M1240 750 1214 780" stroke="#8a5230" stroke-width="4"/>`;
+    <path id="steg" d="M1150 710 1262 760 1240 792 1126 738Z" fill="#b97b4c"/><path d="M1126 738 1240 792V812L1126 758Z" fill="#8a5230"/><path d="M1180 723 1156 752M1210 737 1186 767M1240 750 1214 780" stroke="#8a5230" stroke-width="4"/>`;
   const HUETTE = `<g transform="translate(800 440)"><ellipse cy="6" rx="110" ry="18" fill="#5aa644"/><path d="M-72 4V-74H72V4Z" fill="#ffe9c4"/><path d="M34 4V-74H72V4Z" fill="#eac58c"/><path d="M-104-64Q-62-96-40-150 0-176 40-150 62-96 104-64 0-44-104-64Z" fill="#e9b04c"/><path d="M104-64Q62-96 40-150 20-164 6-163 22-100 52-58 80-59 104-64Z" fill="#c98a30"/><path d="M-24 4V-34Q-24-56 0-56T24-34V4Z" fill="#a9693c"/><circle cx="12" cy="-22" r="4" fill="#ffd257"/><circle cx="-48" cy="-34" r="13" fill="#6fcbe8" stroke="#fff" stroke-width="5"/></g>`;
+
+  // Die Fahne auf dem Hügel, mit dem Namen des Kindes
+  const wessen = () => {
+    const n = stand.name.trim();
+    if (!n) return '';
+    const gross = n[0].toUpperCase() + n.slice(1);
+    return gross + (/(s|ß|x|z|ce)$/i.test(gross) ? '’' : 's'); // Miras, aber Felix’
+  };
+  const FAHNE = `<path d="M0 190V-120" stroke="#8a5230" stroke-width="13" stroke-linecap="round"/><circle cy="-126" r="13" fill="#ffc933"/>
+    <g class="schaukelt"><path d="M6-108Q90-140 180-114T372-120L336-46 372 28Q270 58 180 34T6 40Z" fill="#ff5a4d"/><path d="M6 18Q90-14 180 12T362 8L372 28Q270 58 180 34T6 40Z" fill="#dc413c"/><text style="fill:#fff"></text><text style="fill:#fff">Abenteuerinsel</text></g>`;
+  const beschrifte = () => {
+    const texte = $('buehne').querySelectorAll('.fahnenmast text');
+    if (!texte.length) return;
+    const name = wessen(), [oben, unten] = texte;
+    const setze = (t, y, px) => { t.setAttribute('x', 172); t.setAttribute('y', y); t.setAttribute('font-size', px); };
+    oben.textContent = name;
+    setze(oben, -44, Math.min(68, 520 / Math.max(1, name.length)));
+    setze(unten, name ? 2 : -20, name ? 38 : 43);
+  };
 
   const schild = (text, y, zeichen) => {
     const w = text.length * 14 + (zeichen ? 92 : 46);
@@ -56,8 +80,11 @@
   };
 
   let gesehen = stand.schaetze;
+  let platz = [800, 570]; // hier steht die Figur, auch nach der Rückkehr aus einem Spiel
   Insel.karte = k => {
     neu(k.buehne, LANDSCHAFT);
+    neu(k.buehne, FAHNE, { x: 690, y: 175, klasse: 'fahnenmast' });
+    beschrifte();
     const huette = neu(k.buehne, `<g class="bild" style="transform-origin:800px 440px">${HUETTE}</g>`, { klasse: 'ort' });
 
     const anzahl = Math.min(stand.schaetze, PLAETZE.length);
@@ -70,37 +97,96 @@
     }
     gesehen = stand.schaetze;
 
-    let unterwegs = false, held;
-    const orte = [];
+    let ziel = null, held;
+    const verkleiden = () => { if (!ziel) { Insel.ton.klick(); waehlen(); } };
+    const tueren = [{ steh: HAUSTUER, g: huette, name: 'Figur aussuchen', rein: verkleiden }];
     for (const spiel of Insel.spiele) {
       const o = ORTE[spiel.id];
       if (!o) continue;
       const g = neu(k.buehne, `<g class="bild">${BILDER[spiel.id]}</g>${schild(spiel.titel, 70, spiel.zeichen)}`, { x: o.x, y: o.y, klasse: 'ort' });
+      // Unsichtbare Fläche dahinter, damit kein Klick durch eine Lücke im Bild fällt
+      const r = g.getBBox(), flaeche = document.createElementNS(g.namespaceURI, 'rect');
+      for (const [n, w] of Object.entries({ x: r.x, y: r.y, width: r.width, height: r.height, fill: 'transparent' })) flaeche.setAttribute(n, w);
+      g.prepend(flaeche);
+      const rein = () => { if (!ziel) { Insel.ton.pling(); platz = [x, y]; Insel.oeffne(spiel); } };
+      tueren.push({ steh: o.steh, g, name: spiel.titel, rein });
+      // Mit der Maus: anklicken, die Figur läuft von selbst hin
       knopf(k, g, spiel.titel, () => {
-        if (unterwegs) return;
-        unterwegs = true;
+        if (ziel) return;
         Insel.ton.pling();
-        held.g.setAttribute('class', 'weg');
-        held.tut('laeuft');
-        held.setze(...o.steh);
-        k.nach(950, () => Insel.oeffne(spiel));
+        const weg = Math.hypot(o.steh[0] - x, o.steh[1] - y);
+        ziel = { x: o.steh[0], y: o.steh[1], tempo: Math.max(300, weg / .9), rein };
       });
-      orte.push(g);
     }
-    held = Insel.figurAuf(k.buehne, Insel.figur(), 800, 640, .72);
+    let [x, y] = platz;
+    held = Insel.figurAuf(k.buehne, Insel.figur(), x, y, .72);
     held.g.classList.add('ort');
-    const verkleiden = () => { if (!unterwegs) { Insel.ton.klick(); waehlen(); } };
     knopf(k, held.g, 'Figur aussuchen', verkleiden);
     k.hoere(huette, 'click', verkleiden);
 
-    // Mit den Pfeiltasten von Ort zu Ort, Eingabe- oder Leertaste öffnet.
-    const runde = [orte[0], held.g, orte[2], orte[3], orte[4], orte[1]].filter(Boolean);
+    // --- Laufen mit den Pfeiltasten: Die Figur geht dorthin, wohin der Pfeil zeigt ---
+    const TEMPO = 300, ANTIPPEN = .16; // Einmal antippen ist ein kleiner Schritt
+    const PFEILE = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] };
+    const gedrueckt = new Map(); // Taste -> { rest, unten }
+    const sand = $('sand'), steg = $('steg');
+    const darf = (x, y) => {
+      if (HINDERNISSE.some(([l, o, r, u]) => x > l && x < r && y > o && y < u)) return false;
+      const auf = (form, x) => form.isPointInFill(new DOMPoint(x, y));
+      return auf(steg, x) || (auf(sand, x - 28) && auf(sand, x + 28));
+    };
+    const blase = neu(k.buehne, '<g class="pocht"><path d="M-14 24H14L0 42Z" fill="#fff"/><rect x="-92" y="-32" width="184" height="60" rx="22" fill="#fff"/><rect x="-74" y="-16" width="148" height="30" rx="9" fill="#ffc933" stroke="#17405a" stroke-width="5"/></g>');
+    blase.style.pointerEvents = 'none';
+    let nah = null, erstes = true, geht = false, taktUhr = 0;
+    const schauNach = () => {
+      const t = ziel ? null : tueren.map(t => [Math.hypot(t.steh[0] - x, t.steh[1] - y), t]).filter(([d]) => d < 85).sort((a, b) => a[0] - b[0])[0]?.[1] || null;
+      if (t !== nah) {
+        nah?.g.classList.remove('nah');
+        t?.g.classList.add('nah');
+        nah = t;
+        if (t && !erstes) { Insel.ton.klick(); Insel.sag(t.name); }
+      }
+      erstes = false;
+      blase.style.display = nah ? '' : 'none';
+      if (nah) Insel.setze(blase, x, y - (Insel.figur().art === 'hase' ? 262 : 232));
+    };
+    const gesperrt = () => !$('wahl').hidden || $('eltern').open;
     k.hoere(window, 'keydown', e => {
-      const r = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-      if (!r || !$('wahl').hidden || $('eltern').open) return;
-      const i = runde.indexOf(document.activeElement);
-      runde[i < 0 ? 0 : (i + r + runde.length) % runde.length].focus();
-      Insel.ton.schritt();
+      if (gesperrt() || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (PFEILE[e.key]) {
+        document.activeElement?.blur?.();
+        if (!e.repeat || !gedrueckt.has(e.key)) gedrueckt.set(e.key, { rest: ANTIPPEN, unten: true });
+      } else if ((e.key === ' ' || e.key === 'Enter') && !e.repeat && nah && !e.target.closest?.('button,[role=button]')) nah.rein();
+    });
+    k.hoere(window, 'keyup', e => { const t = gedrueckt.get(e.key); if (t) t.unten = false; });
+    k.hoere(window, 'blur', () => gedrueckt.clear());
+
+    k.jedesBild(dt => {
+      let dx = 0, dy = 0, tempo = TEMPO;
+      if (gesperrt()) gedrueckt.clear();
+      if (ziel) {
+        gedrueckt.clear();
+        dx = ziel.x - x; dy = ziel.y - y; tempo = ziel.tempo;
+      } else for (const [taste, t] of gedrueckt) {
+        dx += PFEILE[taste][0]; dy += PFEILE[taste][1];
+        t.rest -= dt;
+        if (!t.unten && t.rest <= 0) gedrueckt.delete(taste);
+      }
+      const l = Math.hypot(dx, dy), vx = x, vy = y;
+      if (ziel && l <= tempo * dt) { const { rein } = ziel; [x, y] = [ziel.x, ziel.y]; ziel = null; rein(); return; }
+      if (l) {
+        const sx = dx / l * tempo * dt, sy = dy / l * tempo * dt;
+        if (ziel || darf(x + sx, y)) x += sx;
+        if (ziel || darf(x, y + sy)) y += sy;
+        held.schau(Math.abs(dx) > 1 ? dx : 0);
+      }
+      const bewegt = x !== vx || y !== vy;
+      if (bewegt !== geht) { geht = bewegt; held.tut(geht ? 'laeuft' : 'atmet'); taktUhr = 0; }
+      if (bewegt) {
+        held.setze(x, y);
+        platz = [x, y];
+        if ((taktUhr -= dt) <= 0) { Insel.ton.schritt(); taktUhr = .3; }
+      }
+      schauNach();
     });
   };
 
@@ -138,7 +224,7 @@
     $('wahl').hidden = true;
     $('leiste').hidden = false;
     Insel.heim();
-    Insel.sag('Willkommen auf der Abenteuerinsel! Wohin möchtest du?');
+    Insel.sag('Willkommen auf der Abenteuerinsel!', 'Wohin möchtest du? Lauf mit den Pfeiltasten.');
   };
   // Pfeiltasten wandern auch hier durch die Auswahl.
   $('wahl').addEventListener('keydown', e => {
@@ -156,7 +242,7 @@
     sicher = false; $('leeren').textContent = 'Insel leer räumen';
     $('eltern').showModal();
   };
-  $('kindname').oninput = e => { stand.name = e.target.value.trim(); Insel.merken(); };
+  $('kindname').oninput = e => { stand.name = e.target.value.trim(); Insel.merken(); beschrifte(); };
   $('mitton').onchange = e => { stand.ton = e.target.checked; Insel.merken(); };
   $('mitstimme').onchange = e => { stand.stimme = e.target.checked; Insel.merken(); };
   $('leeren').onclick = () => {
@@ -165,6 +251,7 @@
     $('leeren').textContent = 'Erledigt'; Insel.heim();
   };
   $('elternzu').onclick = () => $('eltern').close();
+  $('eltern').addEventListener('close', () => document.activeElement?.blur?.()); // sonst öffnet die Leertaste sie erneut
 
   Insel.heim();
   if (!stand.figur) waehlen();

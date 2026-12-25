@@ -11,7 +11,11 @@ Es gibt keine Uhr, keine Punkte und kein Verlieren.
 `index.html` im Browser öffnen (Doppelklick genügt). Es wird nichts installiert, Internet ist nicht nötig.
 Der Knopf mit den vier Ecken schaltet auf Vollbild.
 
-Ansagen werden vorgelesen, wenn der Browser eine deutsche Stimme hat. Sonst stehen sie oben im Bild.
+Die Ansagen liegen als Audiodateien in `stimme/` und klingen in jedem Browser gleich. Fehlt eine, spricht der Browser,
+sofern er eine deutsche Stimme hat.
+
+Auf der Insel läuft die Figur mit den Pfeiltasten umher. Leuchtet über ihr die Leertaste auf, geht es damit hinein.
+Anklicken geht auch.
 
 ## Die Spiele
 
@@ -26,7 +30,8 @@ Ansagen werden vorgelesen, wenn der Browser eine deutsche Stimme hat. Sonst steh
 Der Hüpfpfad ist ein Jump and Run ohne Zeitdruck: Ein Tastendruck ist ein Schritt oder ein Sprung, dazwischen
 wartet die Welt. Herunterfallen kann man nicht. Die Pfeiltaste nach oben springt ebenfalls.
 
-Hinter dem Zahnrad lässt sich der Name des Kindes eintragen. Er kommt dann im Buchstabenboot vor (● und ●●).
+Hinter dem Zahnrad lässt sich der Name des Kindes eintragen. Er steht dann auf der Fahne
+der Insel („Miras Abenteuerinsel“) und kommt im Buchstabenboot vor (● und ●●).
 Alles Gespeicherte bleibt im Browser auf diesem Computer.
 
 ## Gemeinsam weiterbauen
@@ -38,6 +43,9 @@ Datei ändern, speichern, im Browser neu laden:
 - **Größe und Tempo der Blasen:** `STUFEN` in `js/spiele/seifenblasen.js`
 - **Wege im Hüpfpfad:** `STUFEN` in `js/spiele/huepfpfad.js`. Jeder Weg ist eine Zeichenkette, die Zeichen sind dort erklärt
 - **Farben und Lieblingsessen der Tiere:** `FARBEN` und `ARTEN` in `js/figuren.js`
+- **Eigene Stimme:** eine Datei in `stimme/` durch eine eigene MP3-Aufnahme mit demselben Namen ersetzen.
+  Welche Ansage wo steckt, steht in `js/stimme.js`
+- **Neue Ansagen erzeugen:** `werkzeuge/ansagen.py`, Anleitung am Dateianfang
 - **Fundstücke:** `SCHAETZE` in `js/figuren.js`
 
 Ein neues Spiel ist eine Datei in `js/spiele/`, die sich mit `Insel.spiele.push({ id, titel, zeichen, ansage, start })`
@@ -45,3 +53,4 @@ anmeldet. Dazu kommen eine Zeile in `index.html` und in `js/insel.js` ein Platz 
 Ist eine Runde geschafft, ruft das Spiel `k.fertig()` auf.
 
 Schrift: Baloo 2, SIL Open Font License (`schrift/LICENSE.txt`).
+Stimme: erzeugt mit Piper und der Stimme „Thorsten“ (CC0) aus dem Projekt Thorsten-Voice.
