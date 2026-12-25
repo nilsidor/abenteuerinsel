@@ -170,6 +170,7 @@ const Figuren = {};
     rad: svg('<path d="M24 5 28 5 30 11 35 13 40 10 43 14 40 19 42 24 47 26 46 31 40 32 38 36 40 42 36 44 31 40 26 42 24 47 19 46 18 40 13 38 8 40 5 36 9 31 7 26 2 24 3 19 9 18 11 13 9 8 13 5 18 9Z" fill="currentColor"/><circle cx="24" cy="25" r="7" fill="#fff"/>'),
     los: svg('<path d="M8 24H36M25 11 38 24 25 37" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'),
     pfeile: taste(17, 9, 0) + taste(2, 24, 270) + taste(17, 24, 180) + taste(32, 24, 90),
+    huepfen: '<path d="M10 20Q24-4 38 18" fill="none" stroke="#ff5a4d" stroke-width="4.500" stroke-linecap="round"/><path d="M31 15 39 22 43 11Z" fill="#ff5a4d"/><rect x="3" y="27" width="42" height="14" rx="5" fill="#fff" stroke="#17405a" stroke-width="2.500"/>',
     maus: maus('#ff5a4d'),
     ziehen: `<g transform="translate(-9 0)">${maus('#ff5a4d')}</g><path d="M31 25H43M38 19 44 25 38 31" fill="none" stroke="#ff5a4d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`,
     abc: '<rect x="7" y="8" width="34" height="33" rx="8" fill="#fff" stroke="#17405a" stroke-width="2.500"/><path d="M16 32 24 14 32 32M19 26H29" fill="none" stroke="#ff5a4d" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/>',

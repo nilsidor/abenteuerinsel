@@ -21,6 +21,10 @@ Ansagen werden vorgelesen, wenn der Browser eine deutsche Stimme hat. Sonst steh
 | Seifenblasen | Maus bewegen, klicken | nur berühren | anklicken | kleiner und schneller |
 | Picknick | ziehen und loslassen | 3 Gäste | 4 Gäste | 4 Gäste, je 2 Wünsche |
 | Buchstabenboot | Tasten finden | Taste leuchtet sofort | leuchtet nach 4 s | leuchtet nach 9 s |
+| Hüpfpfad | Pfeiltaste und Leertaste | kurzer Weg | mehr Stufen und Bäche | langer Weg mit Trampolin-Pilzen |
+
+Der Hüpfpfad ist ein Jump and Run ohne Zeitdruck: Ein Tastendruck ist ein Schritt oder ein Sprung, dazwischen
+wartet die Welt. Herunterfallen kann man nicht. Die Pfeiltaste nach oben springt ebenfalls.
 
 Hinter dem Zahnrad lässt sich der Name des Kindes eintragen. Er kommt dann im Buchstabenboot vor (● und ●●).
 Alles Gespeicherte bleibt im Browser auf diesem Computer.
@@ -32,6 +36,7 @@ Datei ändern, speichern, im Browser neu laden:
 - **Wörter:** `WOERTER` in `js/spiele/buchstabenboot.js`
 - **Größe der Labyrinthe:** `GROESSE` in `js/spiele/labyrinth.js`
 - **Größe und Tempo der Blasen:** `STUFEN` in `js/spiele/seifenblasen.js`
+- **Wege im Hüpfpfad:** `STUFEN` in `js/spiele/huepfpfad.js`. Jeder Weg ist eine Zeichenkette, die Zeichen sind dort erklärt
 - **Farben und Lieblingsessen der Tiere:** `FARBEN` und `ARTEN` in `js/figuren.js`
 - **Fundstücke:** `SCHAETZE` in `js/figuren.js`
 

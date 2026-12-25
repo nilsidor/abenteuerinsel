@@ -57,6 +57,7 @@ const Insel = { spiele: [] };
   Insel.ton = {
     schritt: () => klang(330, 0, .07, 'triangle', .1, 260),
     boing: () => klang(170, 0, .2, 'sine', .2, 90),
+    huepf: () => klang(260, 0, .22, 'triangle', .16, 620),
     plopp: () => klang(420, 0, .1, 'sine', .22, 980),
     pling: () => { klang(880, 0, .16); klang(1320, .08, .24); },
     mampf: () => [0, .13, .26].forEach(t => klang(240, t, .08, 'square', .05, 150)),
