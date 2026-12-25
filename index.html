@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Abenteuerinsel</title>
+<meta name="claude:search" content="Eine Sammlung kleiner Lernspiele auf Deutsch für Vorschulkinder: Labyrinth mit den Pfeiltasten, Seifenblasen mit der Maus, Picknick zum Ziehen und Ablegen, Buchstaben auf der Tastatur und ein Jump and Run ohne Zeitdruck, Schritt für Schritt mit Pfeil- und Leertaste. Das Kind gestaltet ein eigenes Tier und lässt eine gezeichnete Insel mit Fundstücken wachsen. Kinderspiele, Maus und Tastatur lernen, ähnlich wie GCompris.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/insel.css">
+</head>
+<body>
+<svg id="buehne" viewBox="0 0 1600 900" role="application" aria-label="Spielfeld"></svg>
+
+<header id="leiste">
+  <button id="heim" class="rund" aria-label="Zurück zur Insel"></button>
+  <p id="ansage" aria-live="polite"></p>
+  <div id="stufen" role="group" aria-label="Wie schwer?"></div>
+  <button id="hoeren" class="rund" aria-label="Noch einmal vorlesen"></button>
+  <button id="vollbild" class="rund" aria-label="Vollbild"></button>
+  <button id="einstellen" class="rund" aria-label="Für Eltern"></button>
+</header>
+
+<main id="wahl" hidden>
+  <h1>Wer möchtest du sein?</h1>
+  <div id="spiegelbild"></div>
+  <div id="auswahl">
+    <div id="arten" role="group" aria-label="Tier"></div>
+    <div id="farben" role="group" aria-label="Farbe"></div>
+    <div id="dekos" role="group" aria-label="Schmuck"></div>
+  </div>
+  <button id="los" class="gross">Los geht’s</button>
+</main>
+
+<section id="fest" hidden aria-label="Geschafft">
+  <div id="konfetti" aria-hidden="true"></div>
+  <div id="festbild"></div>
+  <p id="festtext"></p>
+  <div id="festknoepfe">
+    <button id="nochmal" class="gross">Nochmal</button>
+    <button id="zurinsel" class="gross">Zur Insel</button>
+  </div>
+</section>
+
+<dialog id="eltern" aria-labelledby="elterntitel">
+  <h2 id="elterntitel">Für Eltern</h2>
+  <label for="kindname">Name des Kindes, zum Tippen im Buchstabenboot</label>
+  <input id="kindname" maxlength="12" autocomplete="off" spellcheck="false">
+  <label class="schalter"><input type="checkbox" id="mitton"> Geräusche</label>
+  <label class="schalter"><input type="checkbox" id="mitstimme"> Ansagen vorlesen</label>
+  <p id="stimmhinweis" hidden>Dieser Browser hat keine deutsche Stimme. Die Ansagen stehen oben im Bild zum Vorlesen.</p>
+  <ul>
+    <li><b>Labyrinth:</b> die vier Pfeiltasten</li>
+    <li><b>Seifenblasen:</b> Maus bewegen, dann klicken</li>
+    <li><b>Picknick:</b> gedrückt halten und ziehen</li>
+    <li><b>Buchstabenboot:</b> Tasten finden</li>
+    <li><b>Hüpfpfad:</b> Pfeiltaste und Leertaste</li>
+  </ul>
+  <p>Name und Fundstücke bleiben nur in diesem Browser gespeichert.</p>
+  <div class="reihe">
+    <button id="leeren">Insel leer räumen</button>
+    <button id="elternzu" class="haupt">Fertig</button>
+  </div>
+</dialog>
+
+<script src="js/figuren.js"></script>
+<script src="js/kern.js"></script>
+<script src="js/spiele/labyrinth.js"></script>
+<script src="js/spiele/seifenblasen.js"></script>
+<script src="js/spiele/picknick.js"></script>
+<script src="js/spiele/buchstabenboot.js"></script>
+<script src="js/spiele/huepfpfad.js"></script>
+<script src="js/insel.js"></script>
+</body>
+</html>
