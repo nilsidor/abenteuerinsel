@@ -120,7 +120,9 @@ Ist eine Runde geschafft, ruft das Spiel `k.fertig()` auf.
 
 </details>
 
-## Dank
+## Lizenz und Dank
+
+Das Spiel steht unter der [MIT-Lizenz](LICENSE): benutzen, verändern und weitergeben ist erlaubt.
 
 - Schrift: [Baloo 2](https://github.com/EkType/Baloo2), SIL Open Font License, siehe `schrift/LICENSE.txt`
 - Stimme: „Thorsten“ aus dem Projekt [Thorsten-Voice](https://github.com/thorstenMueller/Thorsten-Voice) (CC0), erzeugt mit Piper
