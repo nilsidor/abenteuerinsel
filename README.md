@@ -5,8 +5,10 @@
   um Maus und Tastatur kennenzulernen.
 </p>
 
+<h3 align="center"><a href="https://nilsidor.github.io/abenteuerinsel/">▶ Jetzt im Browser spielen</a></h3>
+
 <p align="center">
-  <img src="bilder/insel.webp" width="860" alt="Die Insel mit Hütte, Heckenlabyrinth, Seifenblasen, Picknickdecke, Hüpfpfad und Segelboot. Auf einer roten Fahne steht „Miras Abenteuerinsel“.">
+  <a href="https://nilsidor.github.io/abenteuerinsel/"><img src="bilder/insel.webp" width="860" alt="Die Insel mit Hütte, Heckenlabyrinth, Seifenblasen, Picknickdecke, Hüpfpfad und Segelboot. Auf einer roten Fahne steht „Miras Abenteuerinsel“."></a>
 </p>
 
 - **Keine Uhr, keine Punkte, kein Verlieren.** Das Spiel wartet, so lange es eben dauert.
@@ -16,11 +18,15 @@
 
 ## Losspielen
 
+**Direkt im Browser:** [nilsidor.github.io/abenteuerinsel](https://nilsidor.github.io/abenteuerinsel/)
+
+**Ohne Internet:**
+
 1. Oben auf **Code** klicken und **Download ZIP** wählen.
 2. Die ZIP-Datei entpacken.
 3. `index.html` doppelt anklicken.
 
-Der Knopf mit den vier Ecken schaltet auf Vollbild.
+Der Knopf mit den vier Ecken schaltet auf Vollbild. Name und Fundstücke merkt sich das Spiel für beide Wege getrennt.
 
 ## Wer möchtest du sein?
 
