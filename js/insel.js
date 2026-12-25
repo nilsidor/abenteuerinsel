@@ -45,6 +45,25 @@
     <path d="M1150 710 1262 760 1240 792 1126 738Z" fill="#b97b4c"/><path d="M1126 738 1240 792V812L1126 758Z" fill="#8a5230"/><path d="M1180 723 1156 752M1210 737 1186 767M1240 750 1214 780" stroke="#8a5230" stroke-width="4"/>`;
   const HUETTE = `<g transform="translate(800 440)"><ellipse cy="6" rx="110" ry="18" fill="#5aa644"/><path d="M-72 4V-74H72V4Z" fill="#ffe9c4"/><path d="M34 4V-74H72V4Z" fill="#eac58c"/><path d="M-104-64Q-62-96-40-150 0-176 40-150 62-96 104-64 0-44-104-64Z" fill="#e9b04c"/><path d="M104-64Q62-96 40-150 20-164 6-163 22-100 52-58 80-59 104-64Z" fill="#c98a30"/><path d="M-24 4V-34Q-24-56 0-56T24-34V4Z" fill="#a9693c"/><circle cx="12" cy="-22" r="4" fill="#ffd257"/><circle cx="-48" cy="-34" r="13" fill="#6fcbe8" stroke="#fff" stroke-width="5"/></g>`;
 
+  // Die Fahne auf dem Hügel, mit dem Namen des Kindes
+  const wessen = () => {
+    const n = stand.name.trim();
+    if (!n) return '';
+    const gross = n[0].toUpperCase() + n.slice(1);
+    return gross + (/(s|ß|x|z|ce)$/i.test(gross) ? '’' : 's'); // Miras, aber Felix’
+  };
+  const FAHNE = `<path d="M0 190V-120" stroke="#8a5230" stroke-width="13" stroke-linecap="round"/><circle cy="-126" r="13" fill="#ffc933"/>
+    <g class="schaukelt"><path d="M6-108Q90-140 180-114T372-120L336-46 372 28Q270 58 180 34T6 40Z" fill="#ff5a4d"/><path d="M6 18Q90-14 180 12T362 8L372 28Q270 58 180 34T6 40Z" fill="#dc413c"/><text style="fill:#fff"></text><text style="fill:#fff">Abenteuerinsel</text></g>`;
+  const beschrifte = () => {
+    const texte = $('buehne').querySelectorAll('.fahnenmast text');
+    if (!texte.length) return;
+    const name = wessen(), [oben, unten] = texte;
+    const setze = (t, y, px) => { t.setAttribute('x', 172); t.setAttribute('y', y); t.setAttribute('font-size', px); };
+    oben.textContent = name;
+    setze(oben, -44, Math.min(68, 520 / Math.max(1, name.length)));
+    setze(unten, name ? 2 : -20, name ? 38 : 43);
+  };
+
   const schild = (text, y, zeichen) => {
     const w = text.length * 14 + (zeichen ? 92 : 46);
     return `<g class="schild" transform="translate(0 ${y})"><rect x="${-w / 2}" y="-26" width="${w}" height="52" rx="26" fill="#fff"/>${zeichen ? `<g transform="translate(${-w / 2 + 12} -20) scale(.85)">${Figuren.zeichen[zeichen]}</g>` : ''}<text x="${zeichen ? 22 : 0}" y="9" font-size="27">${text}</text></g>`;
@@ -58,6 +77,8 @@
   let gesehen = stand.schaetze;
   Insel.karte = k => {
     neu(k.buehne, LANDSCHAFT);
+    neu(k.buehne, FAHNE, { x: 690, y: 175, klasse: 'fahnenmast' });
+    beschrifte();
     const huette = neu(k.buehne, `<g class="bild" style="transform-origin:800px 440px">${HUETTE}</g>`, { klasse: 'ort' });
 
     const anzahl = Math.min(stand.schaetze, PLAETZE.length);
@@ -138,7 +159,7 @@
     $('wahl').hidden = true;
     $('leiste').hidden = false;
     Insel.heim();
-    Insel.sag('Willkommen auf der Abenteuerinsel! Wohin möchtest du?');
+    Insel.sag(`Willkommen auf ${wessen() || 'der'} Abenteuerinsel! Wohin möchtest du?`);
   };
   // Pfeiltasten wandern auch hier durch die Auswahl.
   $('wahl').addEventListener('keydown', e => {
@@ -156,7 +177,7 @@
     sicher = false; $('leeren').textContent = 'Insel leer räumen';
     $('eltern').showModal();
   };
-  $('kindname').oninput = e => { stand.name = e.target.value.trim(); Insel.merken(); };
+  $('kindname').oninput = e => { stand.name = e.target.value.trim(); Insel.merken(); beschrifte(); };
   $('mitton').onchange = e => { stand.ton = e.target.checked; Insel.merken(); };
   $('mitstimme').onchange = e => { stand.stimme = e.target.checked; Insel.merken(); };
   $('leeren').onclick = () => {

@@ -26,7 +26,8 @@ Ansagen werden vorgelesen, wenn der Browser eine deutsche Stimme hat. Sonst steh
 Der Hüpfpfad ist ein Jump and Run ohne Zeitdruck: Ein Tastendruck ist ein Schritt oder ein Sprung, dazwischen
 wartet die Welt. Herunterfallen kann man nicht. Die Pfeiltaste nach oben springt ebenfalls.
 
-Hinter dem Zahnrad lässt sich der Name des Kindes eintragen. Er kommt dann im Buchstabenboot vor (● und ●●).
+Hinter dem Zahnrad lässt sich der Name des Kindes eintragen. Er steht dann auf der Fahne
+der Insel („Miras Abenteuerinsel“) und kommt im Buchstabenboot vor (● und ●●).
 Alles Gespeicherte bleibt im Browser auf diesem Computer.
 
 ## Gemeinsam weiterbauen
