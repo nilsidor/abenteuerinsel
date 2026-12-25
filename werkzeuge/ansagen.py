@@ -4,8 +4,8 @@ Nur nötig, wenn neue Ansagen oder Wörter dazukommen. Das Spiel selbst braucht 
 
   pip install piper-tts        (außerdem muss ffmpeg installiert sein)
   Stimme "Thorsten" (CC0) laden, beide Dateien in denselben Ordner:
-  https://huggingface.co/rhasspy/piper-voices/tree/main/de/de_DE/thorsten/high
-  python werkzeuge/ansagen.py /pfad/zu/de_DE-thorsten-high.onnx
+  https://huggingface.co/rhasspy/piper-voices/tree/main/de/de_DE/thorsten/medium
+  python werkzeuge/ansagen.py /pfad/zu/de_DE-thorsten-medium.onnx
 
 Bereits vorhandene Dateien bleiben unangetastet, auch selbst eingesprochene.
 Zum Neuerzeugen die Datei in stimme/ löschen.
