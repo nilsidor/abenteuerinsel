@@ -34,7 +34,7 @@ Der Knopf mit den vier Ecken schaltet auf Vollbild. Name und Fundstücke merkt s
 
 Zuerst sucht sich das Kind ein Tier aus und gibt ihm Farbe und Schmuck. Diese Figur spielt überall mit.
 
-Auf der Insel läuft sie mit den Pfeiltasten umher. Erscheint über ihr eine Leertaste, geht es damit ins Spiel. Anklicken geht auch.
+Auf der Insel genügt ein Druck auf eine Pfeiltaste, und sie läuft in dieser Richtung zum nächsten Spiel. Mit der Leertaste geht es hinein. Anklicken geht auch.
 
 Hinter dem Zahnrad lässt sich der Name des Kindes eintragen. Er steht dann auf der Fahne und kommt im Buchstabenboot vor.
 
@@ -121,7 +121,7 @@ Fehlt zu einem Wort die Aufnahme, spricht es der Browser, sofern er eine deutsch
 <summary><b>Ein neues Spiel hinzufügen</b></summary>
 
 Ein Spiel ist eine Datei in `js/spiele/`, die sich mit `Insel.spiele.push({ id, titel, zeichen, ansage, start })`
-anmeldet. Dazu kommen eine Zeile in `index.html` und in `js/insel.js` ein Platz (`ORTE`) und ein Bild (`BILDER`).
+anmeldet. Dazu kommen eine Zeile in `index.html` und in `js/insel.js` ein Platz (`ORTE`), die Pfeile dorthin (`WEGE`) und ein Bild (`BILDER`).
 Ist eine Runde geschafft, ruft das Spiel `k.fertig()` auf.
 
 </details>
