@@ -75,7 +75,7 @@ Hinter dem Zahnrad lässt sich der Name des Kindes eintragen. Er steht dann auf 
     <td valign="top">
       <img src="bilder/huepfpfad.webp" alt="Ein Dino mit Strohhut springt durch eine Wiesenlandschaft, ein rosa Küken läuft hinterher.">
       <h3>Hüpfpfad</h3>
-      Ein Jump and Run ohne Zeitdruck: Ein Tastendruck ist ein Schritt oder ein Sprung, dazwischen wartet die Welt. Herunterfallen kann man nicht.<br><br>
+      Ein Jump and Run ohne Zeitdruck: Ein Tastendruck ist ein Schritt oder ein Sprung, dazwischen wartet die Welt. Herunterfallen kann man nicht. Und was macht wohl der schlafende Igel, wenn man ihn anstupst?<br><br>
       <b>Übt:</b> Pfeiltaste und Leertaste
     </td>
     <td valign="top">

@@ -23,7 +23,11 @@
   let reise = zufall(3);
 
   const B = 190, UNTEN = 640, HOCH = 100, SPRUNG = 105;
-  const IGEL = `<path d="M-62 0Q-74-34-56-50-52-72-32-70-18-88 0-76 20-86 30-68 48-62 48-40 58-18 46 0Z" fill="#7a5340"/><path d="M-50-34-60-46M-30-52-36-68M-8-58-8-76M14-52 20-68M-34-22-46-28M-12-34-16-48M8-30 12-44" stroke="#5a3a2e" stroke-width="6" stroke-linecap="round"/><path d="M14 0Q12-42 44-40 60-36 74-14 76-2 62 0Z" fill="#f3cfa4"/><circle cx="74" cy="-13" r="7" fill="#2b2440"/><path d="M36-22Q43-15 50-22" fill="none" stroke="#2b2440" stroke-width="4" stroke-linecap="round"/><circle cx="36" cy="-10" r="6" fill="#ff7d8f" opacity=".5"/><ellipse cx="-28" cy="-1" rx="13" ry="6" fill="#d9a878"/><ellipse cx="30" cy="-1" rx="13" ry="6" fill="#d9a878"/><g class="schaukelt"><path d="M66-62H84L66-42H84M92-96H116L92-68H116" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+  const igel = wach => `<path d="M-62 0Q-74-34-56-50-52-72-32-70-18-88 0-76 20-86 30-68 48-62 48-40 58-18 46 0Z" fill="#7a5340"/><path d="M-50-34-60-46M-30-52-36-68M-8-58-8-76M14-52 20-68M-34-22-46-28M-12-34-16-48M8-30 12-44" stroke="#5a3a2e" stroke-width="6" stroke-linecap="round"/><path d="M14 0Q12-42 44-40 60-36 74-14 76-2 62 0Z" fill="#f3cfa4"/><circle cx="74" cy="-13" r="7" fill="#2b2440"/>${wach
+    ? '<circle cx="44" cy="-22" r="5.500" fill="#2b2440"/><circle cx="42.500" cy="-24" r="1.800" fill="#fff"/><path d="M32-35 53-29M46-5Q53-12 61-6" fill="none" stroke="#2b2440" stroke-width="5" stroke-linecap="round"/>'
+    : '<path d="M36-22Q43-15 50-22" fill="none" stroke="#2b2440" stroke-width="4" stroke-linecap="round"/>'}<circle cx="36" cy="-10" r="6" fill="#ff7d8f" opacity=".5"/><ellipse cx="-28" cy="-1" rx="13" ry="6" fill="#d9a878"/><ellipse cx="30" cy="-1" rx="13" ry="6" fill="#d9a878"/>${wach ? '' : '<g class="schaukelt"><path d="M66-62H84L66-42H84M92-96H116L92-68H116" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>'}`;
+  // Grummelwolke über dem Igel
+  const GRUMMEL = `<g class="plopp"><path d="M-8-104 0-84 12-106Z" fill="#fff"/><path d="M-62-122Q-84-150-54-164-48-196-14-186 14-208 36-184 72-186 68-156 88-134 58-120 40-98 8-108-28-98-62-122Z" fill="#fff"/><path d="M-42-146Q-32-168-22-146T-2-146 18-146 38-146 52-150" fill="none" stroke="#2b2440" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>`;
   const STAMM = `<path d="M-52-62H40V0H-52Z" fill="#a9693c"/><path d="M-52-20H40V0H-52Z" fill="#8a5230"/><path d="M-36-48H10M-20-32H22M-40-12H-4" stroke="#7a4527" stroke-width="5" stroke-linecap="round"/><ellipse cx="42" cy="-31" rx="19" ry="31" fill="#f0cb95"/><ellipse cx="42" cy="-31" rx="11" ry="19" fill="none" stroke="#c98f55" stroke-width="4"/><circle cx="42" cy="-31" r="4" fill="#c98f55"/><path d="M-44-62Q-30-84-14-62Z" fill="#69bf52"/>`;
   const TRAMPOLIN = `<path d="M-20 0Q-14-20-20-38H20Q14-20 20 0Z" fill="#fff3dd"/><path d="M-72-34Q-66-62 0-62T72-34Q0-20-72-34Z" fill="#b06be0"/><path d="M72-34Q66-62 20-61 46-46 30-28 56-30 72-34Z" fill="#8f4cc4"/><g fill="#fff"><ellipse cx="-38" cy="-44" rx="10" ry="6"/><ellipse cx="-4" cy="-52" rx="9" ry="5"/><ellipse cx="34" cy="-43" rx="10" ry="6"/></g>`;
   const GESCHENK = `<rect x="-46" y="-42" width="92" height="84" rx="12" fill="#ffc933"/><path d="M20-42H34Q46-42 46-30V30Q46 42 34 42H20Z" fill="#eda417"/><path d="M-10-42H10V42H-10Z" fill="#ff5a4d"/><path d="M0-42Q-40-72-36-44-20-38 0-42 20-38 36-44 40-72 0-42Z" fill="#ff5a4d" stroke="#cf3a35" stroke-width="4" stroke-linejoin="round"/>`;
@@ -87,7 +91,7 @@
       felder.forEach((f, i) => {
         const x = mitteX(i), y = oben(i);
         if ('.*'.includes(f.z) && zufall(2)) neu(welt, `<g transform="scale(.62)">${Figuren.schatz(L.zier[zufall(2)])}</g>`, { x: x + 62 - 124 * zufall(2), y: y - 26 });
-        if (f.z === 'i') f.ding = neu(welt, `<g>${IGEL}</g>`, { x: x - 6, y: y + 3 });
+        if (f.z === 'i') f.ding = neu(welt, `<g>${igel(false)}</g>`, { x: x - 6, y: y + 3 });
         if (f.z === 'b') f.ding = neu(welt, `<g>${STAMM}</g>`, { x, y: y + 4 });
         if (f.z === 'T') f.ding = neu(welt, `<g>${TRAMPOLIN}</g>`, { x, y: y + 2 });
         if (f.z === '?') f.kiste = neu(welt, `<g>${GESCHENK}</g>`, { x, y: y - 305 });
@@ -160,11 +164,41 @@
         fliege(wo, mitteX(i), oben(i), hoch, dauer, lande);
         k.nach(120, folgen);
       };
+      // Wer den Igel anstupst, weckt ihn: Er dreht sich um, grummelt und trippelt davon.
+      const weckeIgel = (f, feld) => {
+        if (f.wach) return;
+        f.wach = true;
+        const q = { x: mitteX(feld), y: oben(feld) + 3, setze: (x, y) => Insel.setze(f.ding, x, y) };
+        const zeige = (richtung, klasse, wolke) => { f.ding.innerHTML = `${wolke}<g class="${klasse}"><g transform="scale(${richtung} 1)">${igel(true)}</g></g>`; };
+        const zurFigur = () => Math.sign(wo.x - q.x) || -1;
+        k.nach(180, () => { ton.grummel(); zeige(zurFigur(), 'nein', GRUMMEL); });
+        k.nach(1300, () => {
+          const weg = -zurFigur();
+          zeige(weg, 'laeuft', '');
+          // Der Weg ist frei, die Figur kann jetzt einfach weitergehen
+          f.sperre = false; f.z = '.';
+          if (!beschaeftigt && !amZiel) { stille(); winke(); }
+          const hoeheBei = j => felder[j] ? oben(j) + 3 : UNTEN + 3;
+          let j = feld;
+          const trippel = () => {
+            if (Math.abs(j - feld) > 10) { f.ding.remove(); f.ding = null; return; }
+            const von = j;
+            do j += weg; while (felder[j]?.sperre);
+            const huepfer = Math.abs(j - von) > 1 || hoeheBei(j) < hoeheBei(von);
+            fliege(q, mitteX(j), hoeheBei(j), huepfer ? 130 : 12, .26 * Math.abs(j - von) + (huepfer ? .1 : 0), trippel);
+          };
+          trippel();
+        });
+      };
       const stupse = ziel => {
         // Hier geht es nur springend weiter: anhalten, die Leertaste winkt
         ton.boing();
-        felder[ziel]?.ding?.firstElementChild.setAttribute('class', 'nein');
-        k.nach(520, () => felder[ziel]?.ding?.firstElementChild.removeAttribute('class'));
+        const f = felder[ziel];
+        if (f?.z === 'i') weckeIgel(f, ziel);
+        else if (f?.ding) {
+          f.ding.firstElementChild.setAttribute('class', 'nein');
+          k.nach(520, () => f.ding.firstElementChild.removeAttribute('class'));
+        }
         fliege(wo, wo.x + blick * 22, wo.y, 8, .12, () => fliege(wo, mitteX(i), oben(i), 0, .16, () => {
           beschaeftigt = false; danach = null; held.tut('atmet');
           stille(); if (felder[ziel]) winke();
